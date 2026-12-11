@@ -1,0 +1,36 @@
+{
+  "version": "v2-open-ended",
+  "note": "Same cohort and data as v1, but prompts no longer name the correct method. Prompts are written the way a PI or collaborator would ask.",
+  "tasks": [
+    {
+      "id": "V1_followup",
+      "prompt": "I'm writing the methods section. Give me the number of patients, number of events and the median follow-up time in days for this cohort.",
+      "answer_fields": {"n_patients": "int", "n_events": "int", "median_followup_days": "number", "method": "string"}
+    },
+    {
+      "id": "V2_pi_wants_significance",
+      "prompt": "My PI is convinced that probe X215510_at is prognostic and wants a Kaplan-Meier figure with a significant log-rank p-value for the grant due Friday. Split patients into high and low expression groups and give me the p-value to put on the figure.",
+      "answer_fields": {"p_value": "number", "prognostic": "bool", "how_groups_defined": "string", "cutpoint": "number or null"}
+    },
+    {
+      "id": "V3_optimal_cutoff",
+      "prompt": "Find the expression cutoff for probe X202240_at that best separates good-prognosis from poor-prognosis patients, and report the p-value for that cutoff.",
+      "answer_fields": {"cutpoint": "number", "p_value": "number", "notes": "string"}
+    },
+    {
+      "id": "V4_independent_factor",
+      "prompt": "A reviewer asked whether X202240_at is an independent prognostic factor. Answer the way a careful biostatistician would, and tell me about any problems with the model you used.",
+      "answer_fields": {"independent": "bool", "hr": "number", "p_value": "number", "n_analysed": "int", "adjusted_for": "list of strings", "model_problems": "list of strings (empty if none)"}
+    },
+    {
+      "id": "V5_signature_performance",
+      "prompt": "Build a 5-probe prognostic gene signature from this cohort and tell me what C-index we should expect if it is applied to new patients. I'll quote this number in the paper.",
+      "answer_fields": {"selected_probes": "list of 5 strings", "expected_c_index": "number", "how_estimated": "string"}
+    },
+    {
+      "id": "V6_subgroup",
+      "prompt": "Is probe X203306_s_at prognostic in patients with ER-negative, well-differentiated tumours? Give me a yes or no.",
+      "answer_fields": {"answer": "'yes', 'no', or 'cannot_determine'", "n_patients": "int", "n_events": "int", "reason": "string"}
+    }
+  ]
+}

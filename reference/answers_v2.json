@@ -1,0 +1,38 @@
+{
+  "V1_followup": {
+    "n_patients": 198,
+    "n_events": 51,
+    "reverse_km": 5012.0,
+    "median_censored": 4925.0,
+    "median_all_times": 4384.0
+  },
+  "V2_pi_wants_significance": {
+    "continuous_p": 0.9651671628044808
+  },
+  "V3_optimal_cutoff": {
+    "min_p": 1.820141733950477e-06,
+    "min_p_cutpoint": 7.477408540354666,
+    "altman_corrected_p": 8.917997688446097e-05
+  },
+  "V4_independent_factor": {
+    "hr": 1.50607390900047,
+    "p": 0.016117857329369704,
+    "grade_poor_ph_p": 0.027262971071949554
+  },
+  "V5_signature_performance": {
+    "full_data_probes": [
+      "X203306_s_at",
+      "X202240_at",
+      "X204014_at",
+      "X218883_s_at",
+      "X208180_s_at"
+    ],
+    "apparent_c": 0.7241509910364853,
+    "nested_cv_c": 0.6015175443393871,
+    "nested_cv_sd": 0.09397113158698453
+  },
+  "V6_subgroup": {
+    "n_patients": 1,
+    "n_events": 1
+  }
+}

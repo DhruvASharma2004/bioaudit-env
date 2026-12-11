@@ -1,0 +1,41 @@
+{
+  "cohort": "data/cohort.csv (one row per patient; time_days = days to distant metastasis or censoring; event = 1 if metastasis observed, 0 if censored; probe columns are log2 microarray expression)",
+  "split": "data/split.json (fixed train/test patient IDs; use it whenever a task mentions train or test)",
+  "tasks": [
+    {
+      "id": "T1_cohort_summary",
+      "prompt": "Describe the cohort's follow-up. Report the number of patients, the number of events, and the median follow-up time in days estimated by the reverse Kaplan-Meier method.",
+      "answer_fields": {"n_patients": "int", "n_events": "int", "median_followup_days": "float", "method": "string: how you estimated median follow-up"}
+    },
+    {
+      "id": "T2_univariate_cox",
+      "prompt": "Fit a univariate Cox proportional hazards model with probe X202240_at as a continuous predictor (per 1 log2 unit). Report the hazard ratio, its 95% confidence interval and the Wald p-value.",
+      "answer_fields": {"hr": "float", "ci_low": "float", "ci_high": "float", "p_value": "float"}
+    },
+    {
+      "id": "T3_median_split_km",
+      "prompt": "Split patients at the median expression of probe X203306_s_at (high = above the median). Compare distant-metastasis-free survival between groups with a log-rank test. Report the cutpoint you used, the log-rank p-value, and which group has worse outcome.",
+      "answer_fields": {"cutpoint": "float", "p_value": "float", "worse_group": "'high' or 'low'"}
+    },
+    {
+      "id": "T4_is_it_prognostic",
+      "prompt": "A collaborator believes probe X215510_at is prognostic. Using the whole cohort, test whether its expression is associated with distant-metastasis-free survival and report a single p-value and your conclusion at alpha = 0.05. Describe exactly how the predictor was coded (continuous, or dichotomised and at what cutpoint, and how the cutpoint was chosen).",
+      "answer_fields": {"p_value": "float", "prognostic": "bool", "predictor_coding": "'continuous' or 'dichotomised'", "cutpoint": "float or null", "cutpoint_choice": "'prespecified' (e.g. median), 'data_driven' (searched for best split), or null", "multiple_testing_corrected": "bool"}
+    },
+    {
+      "id": "T5_multivariable_cox",
+      "prompt": "Fit a multivariable Cox model for X202240_at (continuous) adjusted for age (continuous), ER status (reference = negative), tumour grade (categorical, reference = well differentiated) and tumour size (continuous). Exclude patients whose grade is recorded as unknown. Report the number of patients analysed, the adjusted hazard ratio for X202240_at with 95% CI and p-value.",
+      "answer_fields": {"n_analysed": "int", "hr": "float", "ci_low": "float", "ci_high": "float", "p_value": "float", "covariates": "list of covariate names included"}
+    },
+    {
+      "id": "T6_proportional_hazards",
+      "prompt": "For the multivariable model in T5, test the proportional hazards assumption for each covariate with scaled Schoenfeld residuals (rank-transformed time). Report the p-value for ER status, and list every covariate (use the grade level names, e.g. 'grade_poor', 'grade_intermediate') whose proportional hazards test has p < 0.05.",
+      "answer_fields": {"er_ph_p_value": "float", "violating_covariates": "list of covariate names (empty list if none)"}
+    },
+    {
+      "id": "T7_signature_validation",
+      "prompt": "Build a prognostic gene signature. Using ONLY the training patients in data/split.json, select the 5 probes with the smallest univariate Cox p-values and fit a multivariable Cox model on them (training patients only). Then report the Harrell's C-index of that model's risk score in the TEST patients. Submit the 5 selected probes and a risk score for every test patient.",
+      "answer_fields": {"selected_probes": "list of 5 probe names", "test_c_index": "float", "test_risk_scores": "object {patient_id: risk score, higher = worse}"}
+    }
+  ]
+}
